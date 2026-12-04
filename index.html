@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You · 05.12.2005</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <section id="opening" class="opening" aria-label="Birthday surprise">
+    <div id="cake-countdown" class="cake-countdown">
+      <p class="opening-kicker">A little birthday surprise</p>
+      <p class="opening-title">Make a wish!</p>
+      <div class="birthday-cake" aria-hidden="true">
+        <span id="candle-flame" class="candle-flame"></span>
+        <span class="candle-wick"></span>
+        <span class="birthday-candle"></span>
+        <div class="cake-top"></div>
+        <div class="cake-layer cake-layer-top"></div>
+        <div class="cake-layer cake-layer-bottom"></div>
+        <div class="cake-plate"></div>
+      </div>
+      <p class="countdown-label">The candle goes out in</p>
+      <output id="countdown-number" class="countdown-number" aria-live="polite">10</output>
+    </div>
+
+    <div id="video-screen" class="video-screen" hidden>
+      <video id="intro-video" class="intro-video" src="main.mp4" muted playsinline controls>
+        Your browser does not support video playback.
+      </video>
+    </div>
+  </section>
+
+  <!-- Password Gate: strictly password only -->
+  <main id="gate" class="gate" aria-label="Password screen" hidden>
+    <form id="password-form" class="gate-card" autocomplete="off">
+      <div class="gate-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="11" width="16" height="10" rx="2" />
+          <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+        </svg>
+      </div>
+
+      <label for="password-input" class="gate-label">Enter password</label>
+
+      <div class="input-wrap">
+        <input
+          id="password-input"
+          type="password"
+          inputmode="text"
+          placeholder="••••••••"
+          aria-describedby="gate-error"
+          required
+        />
+        <button
+          type="button"
+          id="toggle-visibility"
+          class="toggle-vis"
+          aria-label="Show password"
+        >
+          <svg id="eye-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        </button>
+      </div>
+
+      <p id="gate-error" class="gate-error" role="alert" aria-live="polite"></p>
+
+      <button type="submit" class="gate-submit">Enter</button>
+    </form>
+  </main>
+
+  <!-- Soft celebration canvas (runs briefly on unlock) -->
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Gentle falling bubbles overlay -->
+  <canvas id="magic-bubbles" class="magic-bubbles" aria-hidden="true"></canvas>
+
+  <!-- Birthday Content (revealed after password) -->
+  <div id="celebration" class="celebration" hidden>
+    <header class="hero reveal-on-scroll">
+      <p class="eyebrow">05 · 12 · 2005</p>
+      <h1 class="hero-title">Happy Birthday</h1>
+      <p class="hero-sub">
+        Twenty-one years ago today, December 5th became my favourite date.
+      </p>
+    </header>
+
+    <!-- Emotional Birthday Letter Section -->
+    <section id="one-thing-letter" class="heart-letter-section" aria-labelledby="heart-letter-title">
+      <div id="heart-ambient" class="ambient-layer" aria-hidden="true"></div>
+
+      <header class="heart-letter-header reveal-on-scroll">
+        <span class="heart-kicker">From My Heart to Yours</span>
+        <h2 id="heart-letter-title" class="heart-section-title">If I Could Tell You One Thing...</h2>
+        <p class="heart-intro">
+          We didn't become best friends in a day. We became best friends in all those little moments we probably didn't even realise were making memories. So, here's a little something from my heart to yours.
+        </p>
+      </header>
+
+      <article class="heart-letter-card" aria-label="Birthday letter from best friend">
+        <div class="letter-ornament" aria-hidden="true">✦</div>
+
+        <h3 class="heart-letter-heading reveal-on-scroll">
+          To My Favourite Human, <span class="handwritten-phrase">Happy Birthday!</span> ❤️
+        </h3>
+
+        <div class="heart-letter-body">
+          <p class="reveal-on-scroll">
+            <strong>December 5, 2005 — The day someone really special came into this world.</strong>
+          </p>
+
+          <p class="reveal-on-scroll">
+            Sometimes, I wonder how the most beautiful friendships begin in the most unexpected ways.
+          </p>
+
+          <p class="reveal-on-scroll">
+            I still remember the first time I saw you. We were collecting some reports, and I don't even know why, but the moment I saw you, a thought just crossed my mind: <em>"Wow, I really want to be friends with this girl!"</em> Little did I know that the girl I had randomly noticed that day would eventually become such a huge part of my life.
+          </p>
+
+          <p class="reveal-on-scroll">
+            And the funniest part? I didn't even know you were in my class!
+          </p>
+
+          <p class="reveal-on-scroll">
+            We started off as four people. I had my own person I was close to, and you had yours. We were all together, but you and I weren't particularly close in the beginning. We were just two people who happened to be in the same circle.
+          </p>
+
+          <p class="reveal-on-scroll handwritten-callout">
+            <span class="handwritten-phrase">But look at us now.</span>
+          </p>
+
+          <p class="reveal-on-scroll">
+            I genuinely don't know when things changed, when our conversations became longer, when you became the person I wanted to tell everything to, or when your presence became something I started looking forward to every single day.
+          </p>
+
+          <p class="reveal-on-scroll">
+            Somewhere between all those random conversations, silly moments, laughs, little fights, and countless memories, you slowly became more than just a friend.
+          </p>
+
+          <p class="reveal-on-scroll handwritten-callout">
+            <strong><span class="handwritten-phrase">You became family.</span></strong>
+          </p>
+
+          <p class="reveal-on-scroll">
+            I celebrated your birthday with you last year, and even though we were already close then, I look at our friendship today and realise how much closer we've become. It's crazy how one year can bring two people so much closer. And if there's one thing I'm grateful for, it's that life somehow made our paths cross.
+          </p>
+
+          <p class="reveal-on-scroll">
+            I don't think you realise how much you mean to me. You aren't just someone I spend time with in college. You're someone whose presence makes ordinary days special. Someone I want around for the smallest things, the biggest celebrations, the random updates, the unnecessary stories, and literally everything in between.
+          </p>
+
+          <p class="reveal-on-scroll">
+            And now comes the part where I owe you an apology. 😭
+          </p>
+
+          <p class="reveal-on-scroll">
+            I'm genuinely sorry for being the most clingy person you could ever have as a friend. I know I can be too much sometimes. I want your attention, I want to talk to you, I want to share every little thing, and sometimes I probably don't even give you enough breathing space. I get attached, I overthink, I get possessive about my favourite people, and yes, I can be a little dramatic too.
+          </p>
+
+          <p class="reveal-on-scroll">
+            But please know that it all comes from a place of so much love. I'm still learning how to be a better friend, how to give space when needed, and how not to be that one notification you can't escape. 😂
+          </p>
+
+          <p class="reveal-on-scroll">
+            But even if I become a little less clingy someday, please don't expect me to stop loving you this much. That's not happening!
+          </p>
+
+          <p class="reveal-on-scroll">
+            I want to see you achieve everything you've ever dreamed of. I want to be there when you win, when you fail, when you doubt yourself, when you have the best days, and even when you have the worst ones. I want us to look back years from now and laugh about how everything started with two girls who weren't even that close.
+          </p>
+
+          <p class="reveal-on-scroll">
+            I hope we never become those friends who only have old memories to talk about. I want us to keep making new ones. More birthdays, more pictures, more laughter, more stupid conversations, more adventures, and so many more years of friendship.
+          </p>
+
+          <p class="reveal-on-scroll">
+            And if life ever gets busy, if things change, or if we end up taking different paths for a while, I hope we never forget what we mean to each other.
+          </p>
+
+          <p class="reveal-on-scroll">
+            Thank you for becoming my person without even realising it. Thank you for being a part of my life. And thank you for being YOU.
+          </p>
+
+          <p class="reveal-on-scroll handwritten-callout">
+            <strong><span class="handwritten-phrase">Happy Birthday once again, my girl!</span> ❤️</strong>
+          </p>
+
+          <p class="reveal-on-scroll">
+            You will always have a special place in my heart, and I hope you never have to question that.
+          </p>
+
+          <p class="reveal-on-scroll">
+            Here's to you, to us, and to a friendship I never knew I needed but now cannot imagine my life without.
+          </p>
+
+          <p class="reveal-on-scroll">
+            <strong>I love you so, so much. And unfortunately for you, you're stuck with me! 🫂❤️</strong>
+          </p>
+
+          <p class="reveal-on-scroll heart-signature">
+            <em class="handwritten-phrase">Forever your clingiest friend.</em>
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <section class="gallery-section" aria-label="Our memories">
+      <div class="gallery-head reveal-on-scroll">
+        <h2 class="section-title">A few of us</h2>
+        <p class="gallery-note">Tap any photo to view it up close</p>
+      </div>
+
+      <div class="gallery-masonry">
+        <figure class="photo-card reveal-on-scroll" data-index="0" tabindex="0">
+          <img src="photos/memory-1.jpg" alt="Selfie together with pink hearts" loading="lazy" />
+        </figure>
+
+        <figure class="photo-card reveal-on-scroll" data-index="1" tabindex="0">
+          <img src="photos/memory-2.jpg" alt="Smiling on the street holding two cups of chai" loading="lazy" />
+        </figure>
+
+        <figure class="photo-card reveal-on-scroll" data-index="2" tabindex="0">
+          <img src="photos/memory-3.jpg" alt="Three friends smiling inside a yellow auto-rickshaw" loading="lazy" />
+        </figure>
+
+        <figure class="photo-card reveal-on-scroll" data-index="3" tabindex="0">
+          <img src="photos/memory-4.jpg" alt="Cozy close-up selfie together" loading="lazy" />
+        </figure>
+
+        <figure class="photo-card reveal-on-scroll" data-index="4" tabindex="0">
+          <img src="photos/memory-5.jpg" alt="Dressed up together under evening lights" loading="lazy" />
+        </figure>
+
+        <figure class="photo-card reveal-on-scroll" data-index="5" tabindex="0">
+          <img src="photos/memory-6.jpg" alt="Together by the water with pink bow stickers" loading="lazy" />
+        </figure>
+
+        <figure class="photo-card reveal-on-scroll" data-index="6" tabindex="0">
+          <img src="photos/memory-7.jpg" alt="Night selfie glowing under golden lights" loading="lazy" />
+        </figure>
+
+        <figure class="photo-card reveal-on-scroll" data-index="6" tabindex="0">
+          <img src="WhatsApp Image 2026-12-02 at 10.09.11 PM.jpeg" alt="Night selfie glowing under golden lights" loading="lazy" />
+        </figure>
+
+        <figure class="photo-card reveal-on-scroll" data-index="6" tabindex="0">
+          <img src="WhatsApp Image 2026-12-02 at 10.15.36 PM (1).jpeg" alt="Night selfie glowing under golden lights" loading="lazy" />
+        </figure>
+
+        <figure class="photo-card reveal-on-scroll" data-index="6" tabindex="0">
+          <img src="WhatsApp Image 2026-12-02 at 10.09.14 PM (1).jpeg" alt="Night selfie glowing under golden lights" loading="lazy" />
+        </figure>
+
+        <figure class="photo-card reveal-on-scroll" data-index="6" tabindex="0">
+          <img src="WhatsApp Image 2026-12-02 at 10.09.25 PM (1).jpeg" alt="Night selfie glowing under golden lights" loading="lazy" />
+        </figure>
+      </div>
+    </section>
+
+    <!-- Final Ending Screen -->
+    <section id="final-tribute" class="final-screen" aria-label="Closing birthday tribute">
+      <div id="final-ambient" class="ambient-layer" aria-hidden="true"></div>
+      <div class="final-card">
+        <p class="final-line final-lead">
+          Some people are found.<br />
+          Some people become home.
+        </p>
+
+        <p class="final-line final-highlight" aria-label="You became both">
+          <span class="you-became-both">You became both.</span> <span class="final-heart" aria-hidden="true">❤️</span>
+        </p>
+
+        <p class="final-line final-wish">
+          Happy Birthday, my favourite human.
+        </p>
+      </div>
+    </section>
+
+    <footer class="footer reveal-on-scroll">
+      <p>Made with love · 5th December 2005</p>
+      <button type="button" id="lock-btn" class="lock-btn">Lock page</button>
+    </footer>
+  </div>
+
+  <!-- Simple Lightbox -->
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button type="button" id="lb-close" class="lb-close" aria-label="Close photo">&times;</button>
+    <button type="button" id="lb-prev" class="lb-nav lb-prev" aria-label="Previous photo">&#8249;</button>
+    <figure class="lb-figure">
+      <img id="lb-img" src="" alt="" />
+    </figure>
+    <button type="button" id="lb-next" class="lb-nav lb-next" aria-label="Next photo">&#8250;</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
