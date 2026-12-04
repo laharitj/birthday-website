@@ -10,8 +10,13 @@ const VALID_PASSWORDS = [
 ];
 
 const SESSION_KEY = "bday_unlocked_05122005";
+const INTRO_PHOTOS = Array.from(
+  { length: 12 },
+  (_, index) => `photos/intro/intro-${String(index + 1).padStart(2, "0")}.jpg`
+);
 
 const openingEl = document.getElementById("opening");
+const openingPhotosEl = document.getElementById("opening-photos");
 const cakeCountdownEl = document.getElementById("cake-countdown");
 const countdownNumberEl = document.getElementById("countdown-number");
 const candleFlameEl = document.getElementById("candle-flame");
@@ -19,11 +24,26 @@ const videoScreenEl = document.getElementById("video-screen");
 const introVideoEl = document.getElementById("intro-video");
 const gateEl = document.getElementById("gate");
 const celebrationEl = document.getElementById("celebration");
+const sitePhotoRailsEl = document.getElementById("site-photo-rails");
 const formEl = document.getElementById("password-form");
 const inputEl = document.getElementById("password-input");
 const errorEl = document.getElementById("gate-error");
 const toggleVisBtn = document.getElementById("toggle-visibility");
 const lockBtn = document.getElementById("lock-btn");
+const secretHeartBtn = document.getElementById("secret-heart");
+const secretDialogEl = document.getElementById("secret-dialog");
+const secretCloseBtn = document.getElementById("secret-close");
+const secretCardEl = secretDialogEl.querySelector(".secret-card");
+const secretFormEl = document.getElementById("secret-form");
+const favoritePersonInputEl = document.getElementById("favorite-person");
+const secretVideoWrapEl = document.getElementById("secret-video-wrap");
+const secretVideoEl = document.getElementById("secret-video");
+const secretVideoErrorEl = document.getElementById("secret-video-error");
+const wishVideoTriggerBtn = document.getElementById("wish-video-trigger");
+const wishVideoDialogEl = document.getElementById("wish-video-dialog");
+const wishVideoCloseBtn = document.getElementById("wish-video-close");
+const wishVideoEl = document.getElementById("wish-video");
+const wishVideoErrorEl = document.getElementById("wish-video-error");
 
 // Photo data for the lightbox
 const photoCards = Array.from(document.querySelectorAll(".photo-card"));
@@ -39,8 +59,81 @@ let bubblesResizeBound = false;
 let bubblesInputBound = false;
 let activeBubbles = [];
 let popBursts = [];
+let openingPhotoSwapInterval = null;
+let openingPhotoSwapTimeout = null;
+
+function initOpeningPhotos() {
+  const photoSlots = Array.from({ length: 6 }, (_, index) => {
+    const photo = document.createElement("img");
+    photo.className = "opening-photo";
+    photo.alt = "";
+    photo.decoding = "async";
+    photo.src = INTRO_PHOTOS[index];
+    photo.style.setProperty("--photo-delay", `${index * -0.8}s`);
+    openingPhotosEl.appendChild(photo);
+    return photo;
+  });
+
+  openingPhotosEl.hidden = false;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return;
+  }
+
+  let photoOffset = photoSlots.length;
+  openingPhotoSwapInterval = window.setInterval(() => {
+    photoSlots.forEach((photo) => photo.classList.add("is-changing"));
+    openingPhotoSwapTimeout = window.setTimeout(() => {
+      photoSlots.forEach((photo, index) => {
+        photo.src = INTRO_PHOTOS[(photoOffset + index) % INTRO_PHOTOS.length];
+        photo.classList.remove("is-changing");
+      });
+      photoOffset = (photoOffset + photoSlots.length) % INTRO_PHOTOS.length;
+      openingPhotoSwapTimeout = null;
+    }, 450);
+  }, 3500);
+}
+
+function stopOpeningPhotos() {
+  if (openingPhotoSwapInterval !== null) {
+    window.clearInterval(openingPhotoSwapInterval);
+    openingPhotoSwapInterval = null;
+  }
+  if (openingPhotoSwapTimeout !== null) {
+    window.clearTimeout(openingPhotoSwapTimeout);
+    openingPhotoSwapTimeout = null;
+  }
+  openingPhotosEl.hidden = true;
+}
+
+function initSitePhotoRails() {
+  if (sitePhotoRailsEl.childElementCount > 0) return;
+
+  const fragment = document.createDocumentFragment();
+  INTRO_PHOTOS.forEach((source, index) => {
+    const photo = document.createElement("button");
+    const image = document.createElement("img");
+    const side = index % 2 === 0 ? "left" : "right";
+    const verticalSlot = Math.floor(index / 2);
+    photo.type = "button";
+    photo.className = `site-side-photo site-side-photo-${side}`;
+    photo.setAttribute("aria-label", `Enlarge birthday photo ${index + 1}`);
+    image.src = source;
+    image.alt = `Birthday photo ${index + 1}`;
+    image.loading = "lazy";
+    image.decoding = "async";
+    photo.appendChild(image);
+    photo.style.top = `${3 + verticalSlot * 17}%`;
+    photo.style.setProperty("--photo-delay", `${index * -0.55}s`);
+    photo.style.setProperty("--photo-tilt", `${index % 2 === 0 ? -6 : 6}deg`);
+    photo.addEventListener("click", () => openLightbox(photoCards.length + index));
+    fragment.appendChild(photo);
+  });
+
+  sitePhotoRailsEl.appendChild(fragment);
+}
 
 function startCountdown() {
+  initOpeningPhotos();
   let countdown = 10;
   const countdownTimer = window.setInterval(() => {
     if (countdown > 1) {
@@ -52,6 +145,7 @@ function startCountdown() {
     window.clearInterval(countdownTimer);
     candleFlameEl.classList.add("blown-out");
     window.setTimeout(() => {
+      stopOpeningPhotos();
       cakeCountdownEl.hidden = true;
       videoScreenEl.hidden = false;
       const playAttempt = introVideoEl.play();
@@ -86,6 +180,7 @@ function unlockPage(withConfetti = true) {
   openingEl.hidden = true;
   gateEl.hidden = true;
   celebrationEl.hidden = false;
+  initSitePhotoRails();
   sessionStorage.setItem(SESSION_KEY, "true");
   window.scrollTo({ top: 0, behavior: "instant" });
   initHeartLetterExperience();
@@ -140,11 +235,84 @@ formEl.addEventListener("submit", (event) => {
 
 lockBtn.addEventListener("click", lockPage);
 
+function openSecretDialog() {
+  secretDialogEl.hidden = false;
+  document.body.style.overflow = "hidden";
+  favoritePersonInputEl.focus();
+}
+
+function closeSecretDialog() {
+  secretDialogEl.hidden = true;
+  document.body.style.overflow = "";
+  secretFormEl.hidden = false;
+  secretVideoWrapEl.hidden = true;
+  secretCardEl.classList.remove("video-open");
+  favoritePersonInputEl.value = "";
+  secretVideoErrorEl.textContent = "";
+  secretVideoEl.pause();
+  secretVideoEl.currentTime = 0;
+  secretHeartBtn.focus();
+}
+
+secretHeartBtn.addEventListener("click", openSecretDialog);
+secretCloseBtn.addEventListener("click", closeSecretDialog);
+
+secretFormEl.addEventListener("submit", (event) => {
+  event.preventDefault();
+  secretFormEl.hidden = true;
+  secretVideoWrapEl.hidden = false;
+  secretCardEl.classList.add("video-open");
+  secretVideoEl.load();
+});
+
+secretVideoEl.addEventListener("error", () => {
+  secretVideoErrorEl.textContent = "Could not load secret-.mp4. Check that the video is in the project folder.";
+});
+
+secretDialogEl.addEventListener("click", (event) => {
+  if (event.target === secretDialogEl) {
+    closeSecretDialog();
+  }
+});
+
+function openWishVideoDialog() {
+  wishVideoDialogEl.hidden = false;
+  document.body.style.overflow = "hidden";
+  wishVideoCloseBtn.focus();
+  wishVideoEl.load();
+}
+
+function closeWishVideoDialog() {
+  wishVideoDialogEl.hidden = true;
+  document.body.style.overflow = "";
+  wishVideoEl.pause();
+  wishVideoEl.currentTime = 0;
+  wishVideoTriggerBtn.focus();
+}
+
+wishVideoTriggerBtn.addEventListener("click", openWishVideoDialog);
+wishVideoCloseBtn.addEventListener("click", closeWishVideoDialog);
+wishVideoEl.addEventListener("error", () => {
+  wishVideoErrorEl.textContent = "Could not load fnd.mp4. Check that the video is in the project folder.";
+});
+wishVideoDialogEl.addEventListener("click", (event) => {
+  if (event.target === wishVideoDialogEl) {
+    closeWishVideoDialog();
+  }
+});
+
 // ---------- Lightbox ----------
+function getLightboxPhotos() {
+  return [
+    ...photoCards.map((card) => card.querySelector("img")),
+    ...sitePhotoRailsEl.querySelectorAll(".site-side-photo img")
+  ];
+}
+
 function openLightbox(index) {
-  currentPhotoIndex = (index + photoCards.length) % photoCards.length;
-  const card = photoCards[currentPhotoIndex];
-  const img = card.querySelector("img");
+  const photos = getLightboxPhotos();
+  currentPhotoIndex = (index + photos.length) % photos.length;
+  const img = photos[currentPhotoIndex];
   lbImg.src = img.src;
   lbImg.alt = img.alt;
   lightboxEl.hidden = false;
@@ -177,6 +345,14 @@ lightboxEl.addEventListener("click", (e) => {
 });
 
 document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !wishVideoDialogEl.hidden) {
+    closeWishVideoDialog();
+    return;
+  }
+  if (e.key === "Escape" && !secretDialogEl.hidden) {
+    closeSecretDialog();
+    return;
+  }
   if (lightboxEl.hidden) return;
   if (e.key === "Escape") closeLightbox();
   if (e.key === "ArrowLeft") openLightbox(currentPhotoIndex - 1);

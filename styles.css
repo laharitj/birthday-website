@@ -27,6 +27,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -45,6 +46,8 @@ body {
 
 /* ---------- Birthday Opening ---------- */
 .opening {
+  position: relative;
+  isolation: isolate;
   min-height: 100vh;
   display: grid;
   place-items: center;
@@ -54,7 +57,80 @@ body {
   background: radial-gradient(ellipse at 50% 35%, #68354e 0%, #341628 55%, #1c1020 100%);
 }
 
+.opening-photos {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.opening-photo {
+  position: absolute;
+  width: clamp(58px, 8vw, 108px);
+  height: clamp(78px, 11vw, 144px);
+  border: 3px solid rgba(255, 248, 241, 0.82);
+  border-radius: 12px;
+  object-fit: cover;
+  opacity: 0.78;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+  animation: openingPhotoFloat 6.5s ease-in-out infinite;
+  animation-delay: var(--photo-delay, 0s);
+  transition: opacity 0.45s ease;
+}
+
+.opening-photo.is-changing {
+  opacity: 0;
+}
+
+.opening-photo:nth-child(1) {
+  top: 9%;
+  left: 10%;
+  --photo-tilt: -9deg;
+}
+
+.opening-photo:nth-child(2) {
+  top: 12%;
+  right: 9%;
+  --photo-tilt: 8deg;
+}
+
+.opening-photo:nth-child(3) {
+  top: 39%;
+  left: 3%;
+  --photo-tilt: 6deg;
+}
+
+.opening-photo:nth-child(4) {
+  top: 43%;
+  right: 3%;
+  --photo-tilt: -7deg;
+}
+
+.opening-photo:nth-child(5) {
+  bottom: 10%;
+  left: 14%;
+  --photo-tilt: -6deg;
+}
+
+.opening-photo:nth-child(6) {
+  right: 14%;
+  bottom: 9%;
+  --photo-tilt: 9deg;
+}
+
+@keyframes openingPhotoFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(var(--photo-tilt));
+  }
+  50% {
+    transform: translateY(-12px) rotate(calc(var(--photo-tilt) + 3deg));
+  }
+}
+
 .cake-countdown {
+  position: relative;
+  z-index: 1;
   width: min(100%, 440px);
   animation: fadeUp 0.7s ease both;
 }
@@ -193,6 +269,8 @@ body {
 }
 
 .video-screen {
+  position: relative;
+  z-index: 1;
   width: 100%;
   display: grid;
   place-items: center;
@@ -355,10 +433,74 @@ body {
 
 /* ---------- Main Celebration ---------- */
 .celebration {
+  position: relative;
+  isolation: isolate;
   max-width: 960px;
   margin: 0 auto;
   padding: 56px 22px 64px;
   animation: fadeUp 0.7s ease both;
+}
+
+.site-photo-rails {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  overflow: hidden;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.site-side-photo {
+  position: absolute;
+  display: block;
+  width: clamp(58px, 6vw, 86px);
+  height: clamp(78px, 8.5vw, 124px);
+  border: 3px solid rgba(255, 248, 241, 0.86);
+  border-radius: 12px;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  cursor: zoom-in;
+  pointer-events: auto;
+  opacity: 0.78;
+  box-shadow: 0 12px 30px rgba(43, 33, 30, 0.2);
+  animation: sidePhotoFloat 7s ease-in-out infinite;
+  animation-delay: var(--photo-delay, 0s);
+}
+
+.site-side-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.site-side-photo:hover,
+.site-side-photo:focus-visible {
+  opacity: 1;
+  animation-play-state: paused;
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.site-photo-rails .site-side-photo-left {
+  left: clamp(18px, 2.6vw, 40px);
+}
+
+.site-photo-rails .site-side-photo-right {
+  right: clamp(18px, 2.6vw, 40px);
+}
+
+@keyframes sidePhotoFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(var(--photo-tilt));
+  }
+  50% {
+    transform: translateY(-10px) rotate(calc(var(--photo-tilt) + 3deg));
+  }
 }
 
 @keyframes fadeUp {
@@ -1051,9 +1193,21 @@ body {
 
 .final-heart {
   display: inline-block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
   font-size: clamp(1.8rem, 4vw, 2.5rem);
   vertical-align: middle;
   margin-left: 6px;
+  cursor: pointer;
+}
+
+.final-heart:focus-visible {
+  outline: 2px solid #f7dce3;
+  outline-offset: 5px;
+  border-radius: 6px;
 }
 
 .final-screen.is-visible .final-heart {
@@ -1083,13 +1237,195 @@ body {
   letter-spacing: 0.02em;
 }
 
+.final-wish-trigger {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  outline: none;
+}
+
 .final-screen.is-visible .final-wish {
   opacity: 0.96;
   transform: translateY(0);
   transition-delay: 0.9s;
 }
 
+.secret-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: grid;
+  align-items: start;
+  padding: 24px;
+  overflow-y: auto;
+  background: rgba(24, 18, 16, 0.78);
+  backdrop-filter: blur(6px);
+}
+
+.secret-card {
+  position: relative;
+  width: min(100%, 520px);
+  max-height: calc(100vh - 48px);
+  margin: auto;
+  overflow-y: auto;
+  padding: 36px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.secret-card.video-open {
+  width: min(100%, 960px);
+}
+
+.secret-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.secret-form h2,
+.secret-video-wrap h2,
+.wish-video-card h2 {
+  margin: 0 0 12px;
+  color: var(--plum);
+  font-family: var(--serif);
+  font-size: 2rem;
+  text-align: center;
+}
+
+.wish-video-card {
+  width: min(100%, 440px);
+}
+
+.wish-video {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: min(65vh, 640px);
+  margin: 0 auto;
+  border-radius: 12px;
+  background: #1b1018;
+  object-fit: contain;
+}
+
+.secret-form label {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.secret-form input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+
+.secret-form .gate-submit {
+  margin-top: 4px;
+}
+
+.secret-video {
+  display: block;
+  width: 100%;
+  max-width: 854px;
+  max-height: 70vh;
+  margin: 0 auto;
+  border-radius: 12px;
+  background: #1b1018;
+  object-fit: contain;
+}
+
+@media (max-width: 520px) {
+  .secret-card {
+    padding: 34px 22px 24px;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1199px) {
+  .celebration {
+    max-width: calc(100% - 180px);
+  }
+
+  .site-side-photo {
+    width: 56px;
+    height: 78px;
+    border-width: 2px;
+  }
+
+  .site-photo-rails .site-side-photo-left {
+    left: 10px;
+  }
+
+  .site-photo-rails .site-side-photo-right {
+    right: 10px;
+  }
+}
+
+@media (max-width: 900px) {
+  .site-photo-rails {
+    display: none;
+  }
+}
+
 @media (max-width: 600px) {
+  .opening-photo {
+    width: clamp(38px, 12vw, 48px);
+    height: clamp(52px, 16vw, 66px);
+    border-width: 2px;
+    border-radius: 8px;
+    opacity: 0.68;
+  }
+
+  .opening-photo:nth-child(1) {
+    top: 12%;
+    left: 2%;
+  }
+
+  .opening-photo:nth-child(2) {
+    top: 15%;
+    right: 2%;
+  }
+
+  .opening-photo:nth-child(3) {
+    top: 41%;
+    left: 1%;
+  }
+
+  .opening-photo:nth-child(4) {
+    top: 44%;
+    right: 1%;
+  }
+
+  .opening-photo:nth-child(5) {
+    bottom: 8%;
+    left: 7%;
+  }
+
+  .opening-photo:nth-child(6) {
+    right: 7%;
+    bottom: 8%;
+  }
+
   .heart-letter-section {
     border-radius: 22px;
     padding: 36px 14px;
@@ -1119,6 +1455,8 @@ body {
   .heart-letter-section,
   .floating-heart,
   .tiny-sparkle,
+  .opening-photo,
+  .site-side-photo,
   .you-became-both,
   .final-heart {
     animation: none !important;

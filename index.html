@@ -14,6 +14,8 @@
 </head>
 <body>
   <section id="opening" class="opening" aria-label="Birthday surprise">
+    <div id="opening-photos" class="opening-photos" aria-hidden="true" hidden></div>
+
     <div id="cake-countdown" class="cake-countdown">
       <p class="opening-kicker">A little birthday surprise</p>
       <p class="opening-title">Make a wish!</p>
@@ -85,6 +87,8 @@
 
   <!-- Birthday Content (revealed after password) -->
   <div id="celebration" class="celebration" hidden>
+    <div id="site-photo-rails" class="site-photo-rails"></div>
+
     <header class="hero reveal-on-scroll">
       <p class="eyebrow">05 · 12 · 2005</p>
       <h1 class="hero-title">Happy Birthday</h1>
@@ -275,11 +279,14 @@
         </p>
 
         <p class="final-line final-highlight" aria-label="You became both">
-          <span class="you-became-both">You became both.</span> <span class="final-heart" aria-hidden="true">❤️</span>
+          <span class="you-became-both">You became both.</span>
+          <button type="button" id="secret-heart" class="final-heart" aria-label="Open a secret video" aria-haspopup="dialog">❤️</button>
         </p>
 
         <p class="final-line final-wish">
-          Happy Birthday, my favourite human.
+          <button type="button" id="wish-video-trigger" class="final-wish-trigger" aria-haspopup="dialog">
+            Happy Birthday, my favourite human.
+          </button>
         </p>
       </div>
     </section>
@@ -298,6 +305,36 @@
       <img id="lb-img" src="" alt="" />
     </figure>
     <button type="button" id="lb-next" class="lb-nav lb-next" aria-label="Next photo">&#8250;</button>
+  </div>
+
+  <div id="secret-dialog" class="secret-dialog" hidden role="dialog" aria-modal="true" aria-labelledby="secret-title">
+    <div class="secret-card">
+      <button type="button" id="secret-close" class="secret-close" aria-label="Close secret">&times;</button>
+      <form id="secret-form" class="secret-form" autocomplete="off">
+        <h2 id="secret-title">A little secret</h2>
+        <label for="favorite-person">Who is your favorite person?</label>
+        <input id="favorite-person" type="text" required autocomplete="off" />
+        <button type="submit" class="gate-submit">Unlock video</button>
+      </form>
+      <div id="secret-video-wrap" class="secret-video-wrap" hidden>
+        <h2>Your little surprise</h2>
+        <video id="secret-video" class="secret-video" src="secret-.mp4" controls playsinline>
+          Your browser does not support video playback.
+        </video>
+        <p id="secret-video-error" class="gate-error" role="alert" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="wish-video-dialog" class="secret-dialog" hidden role="dialog" aria-modal="true" aria-labelledby="wish-video-title">
+    <div class="secret-card wish-video-card">
+      <button type="button" id="wish-video-close" class="secret-close" aria-label="Close video">&times;</button>
+      <h2 id="wish-video-title">A little birthday video</h2>
+      <video id="wish-video" class="wish-video" src="fnd.mp4" controls playsinline preload="metadata">
+        Your browser does not support video playback.
+      </video>
+      <p id="wish-video-error" class="gate-error" role="alert" aria-live="polite"></p>
+    </div>
   </div>
 
   <script src="script.js"></script>
